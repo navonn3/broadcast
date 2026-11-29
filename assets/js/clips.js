@@ -93,14 +93,14 @@ window.SITE = {
   // Full broadcasts: games Matan called this season (his calendar + the Leumit assignment sheet),
   // newest first, each linking to the full game on IBBA TV (Pixellot).
   broadcasts: [
-    { date: "16.11.2026", game: "בני הרצליה–מכבי חיפה אסי 77-69", league: "נוער-על, מחזור 5", url: "https://tv.ibasketball.co.il/events/6ac7a9b32578dd44b37b2f00/" },
-    { date: "10.11.2026", game: "א.ס. אשקלון/קריית גת–הפועל חיפה 80-79", league: "ליגה לאומית, מחזור 5", url: "https://tv.ibasketball.co.il/events/6aee173bc453160d67244ce3/" },
+    { date: "16.11.2026", game: "בני הרצליה–מכבי חיפה אסי 77‑69", league: "נוער-על, מחזור 5", url: "https://tv.ibasketball.co.il/events/6ac7a9b32578dd44b37b2f00/" },
+    { date: "10.11.2026", game: "א.ס. אשקלון/קריית גת–הפועל חיפה 80‑79", league: "ליגה לאומית, מחזור 5", url: "https://tv.ibasketball.co.il/events/6aee173bc453160d67244ce3/" },
     { date: "9.11.2026", game: "מכבי רחובות–עירוני נס ציונה", league: "נוער-על, מחזור 4", url: "https://tv.ibasketball.co.il/events/6ac7a94e2578dd44b37b2a55/" },
-    { date: "6.11.2026", game: "אליצור נתניה–עירוני אשקלון 88-83", league: "ליגה לאומית, מחזור 4", url: "https://tv.ibasketball.co.il/events/6ae471b0001eafc8b5366485/" },
+    { date: "6.11.2026", game: "אליצור נתניה–עירוני אשקלון 88‑83", league: "ליגה לאומית, מחזור 4", url: "https://tv.ibasketball.co.il/events/6ae471b0001eafc8b5366485/" },
     { date: "2.11.2026", game: "א.ס. רמת השרון–מכבי רעננה", league: "גביע המדינה לנוער, סיבוב א", url: "https://tv.ibasketball.co.il/events/6ae635f2c453160d671939d7/" },
-    { date: "23.10.2026", game: "א.ס. אשקלון/קריית גת–מכבי רעננה 84-96", league: "ליגה לאומית, מחזור 2", url: "https://tv.ibasketball.co.il/events/6ad9b406cd2ba8b56da8de3b/" },
+    { date: "23.10.2026", game: "א.ס. אשקלון/קריית גת–מכבי רעננה 84‑96", league: "ליגה לאומית, מחזור 2", url: "https://tv.ibasketball.co.il/events/6ad9b406cd2ba8b56da8de3b/" },
     { date: "19.10.2026", game: "מכבי אשדוד–עירוני נס ציונה", league: "נוער-על, מחזור 2", url: "https://tv.ibasketball.co.il/events/6ac7a9412578dd44b37b29cc/" },
-    { date: "16.10.2026", game: "א.ס. רמת השרון–מ.כ עוטף דרום 86-78", league: "ליגה לאומית, מחזור 1", url: "https://tv.ibasketball.co.il/events/6acf1761a4a50c18aa11b3a8/" },
+    { date: "16.10.2026", game: "א.ס. רמת השרון–מ.כ עוטף דרום 86‑78", league: "ליגה לאומית, מחזור 1", url: "https://tv.ibasketball.co.il/events/6acf1761a4a50c18aa11b3a8/" },
     { date: "4.10.2026", game: "עירוני נהריה–הפועל חיפה", league: "גביע ספורטגום לאומית, חצי גמר", url: "https://tv.ibasketball.co.il/events/6ac1fe0fc03642db7f01f010/" }
   ],
   // Podcasts and hosting: vertical (9:16) pieces, so `vert: true`.
