@@ -28,10 +28,10 @@ window.SITE = {
       id: "basketball",
       name: "כדורסל",
       note: "עונת 2026-27: ליגה לאומית ונוער-על",
-      // Matan's basketball reels (29.11): they replace the singles. bb-6 waits for his game-summary clip.
+      // Matan's basketball reels (29.11): they replace the singles. Order: highlights, game summary, HTA championship.
       reels: [
         { id: "bb-4", reel: true, dur: "2:12", title: "מהלכים נבחרים", context: "ריל | 11 מהלכים מהשידורים", src: "media/reels/bb-4_phone.mp4?v=1", poster: "media/reels/bb-4.jpg?v=1", youtube: null },
-        { id: "bb-6", soon: true, title: "תקציר משחק מלא", context: "ריל | בקרוב" },
+        { id: "bb-6", reel: true, dur: "2:43", title: "תקציר משחק מלא", context: "ריל | מכבי רחובות–א.ס. אשקלון/קריית גת", src: "media/reels/bb-6_phone.mp4?v=1", poster: "media/reels/bb-6.jpg?v=1", youtube: null },
         { id: "bb-1", reel: true, dur: "0:47", title: "הפועל ת״א, אלופת נערים א׳", context: "ריל | הכרזת האליפות", src: "media/reels/bb-1_phone.mp4?v=1", poster: "media/reels/bb-1.jpg?v=1", youtube: null }
       ],
       clips: []
