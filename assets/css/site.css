@@ -132,10 +132,10 @@ a { color: var(--accent); }
    The photo is a portrait on the bar's right side, enlarged and unmasked (Matan 29.11): the bar's dark overlay is
    replaced by a narrow panel-colour band that ends right after the title, so the photo stays clear. */
 .cats > .bar-about { margin-top: 0; }
-.bar-about .bar-photo { background-size: auto 160%; background-position: right 25%; }
+.bar-about .bar-photo { background-size: auto 112%; background-position: right 65%; }
 /* Soft fade (Matan 29.11): a long eased ramp from the photo's left edge (--fa) to the front of the face (--fb),
-   about 40% of the photo's visible width. The stops approximate an ease-in-out with a long thin tail, so the face stays clear. */
-.bar-about { --fa: 43.5%; --fd: 22%; }
+   ending at the cheek (1120x1200 head-and-shoulders crop, 112% of the bar's height). The stops approximate an ease-in-out with a long thin tail, so the face stays clear. */
+.bar-about { --fa: 73.9%; --fd: 7%; }
 .bar-about::after { background: linear-gradient(90deg,
   rgb(23, 33, 44) var(--fa),
   rgba(23, 33, 44, .94) calc(var(--fa) + var(--fd) * .12),
@@ -148,7 +148,7 @@ a { color: var(--accent); }
   rgba(23, 33, 44, 0) calc(var(--fa) + var(--fd))); }
 .bar-about .bar-name { text-shadow: 0 2px 6px rgba(0, 0, 0, .85); }
 @media (min-width: 760px) {
-  .bar-about { --fa: 64.8%; --fd: 14%; }
+  .bar-about { --fa: 82.6%; --fd: 4.6%; }
 }
 /* The panel: text first, then the cut-out photo under it, straight on the panel (no frame, no background).
    No display here, so the hidden attribute keeps the panel closed; the rule below guards it anyway. */

@@ -21,7 +21,7 @@ window.SITE = {
     hosting: "media/cards/pod.jpg?v=1",
     broadcasts: "media/cards/bc.jpg?v=1",
     // The About bar: Matan at the mic (Matamlel podcast), set on the bar's right side.
-    about: "media/cards/about.jpg?v=1",
+    about: "media/cards/about_bar_a2.jpg?v=1",
     // The About panel: Matan's IBBA-shirt cut-out (transparent background, 807x1015), under the text.
     aboutCut: "media/cards/about_ibba_cut.webp?v=1"
   },
