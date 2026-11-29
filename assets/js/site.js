@@ -68,6 +68,8 @@
   }
   // About (Matan 22.11): the same kind of bar, above the cards, opening the text under it.
   if (cards.about && $("aboutPhoto")) $("aboutPhoto").style.backgroundImage = `url('${M(cards.about)}')`;
+  // The same photo, large, in the panel. It is lazy and the panel starts hidden, so it loads on first open.
+  if (cards.about && $("aboutImg")) $("aboutImg").src = M(cards.about);
   // Every bar opens and closes the panel it controls.
   document.querySelectorAll(".bar[aria-controls]").forEach((b) => b.addEventListener("click", () => {
     const open = b.getAttribute("aria-expanded") === "true", panel = $(b.getAttribute("aria-controls"));

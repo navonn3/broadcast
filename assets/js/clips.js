@@ -20,8 +20,8 @@ window.SITE = {
     humor: "media/cards/fun.jpg?v=1",
     hosting: "media/cards/pod.jpg?v=1",
     broadcasts: "media/cards/bc.jpg?v=1",
-    // The About bar: Matan at the mic (Matamlel podcast), set on the bar's right side.
-    about: "media/cards/about.jpg?v=1"
+    // The About bar and panel: Matan's studio portrait in the IBBA shirt (512x512), on the bar's right side.
+    about: "media/cards/about_ibba.jpg?v=1"
   },
   sports: [
     {
