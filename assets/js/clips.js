@@ -28,22 +28,13 @@ window.SITE = {
       id: "basketball",
       name: "כדורסל",
       note: "עונת 2026-27: ליגה לאומית ונוער-על",
-      // Reels not rendered yet: greyed "בקרוב", not clickable.
+      // Matan's basketball reels (29.11): they replace the singles. bb-6 waits for his game-summary clip.
       reels: [
-        { id: "bb-1", soon: true, title: "הפועל ת״א, אלופת נערים א׳", context: "ריל | בקרוב" },
-        { id: "bb-2", soon: true, title: "הטבעות ומהלכים", context: "ריל | בקרוב" },
-        { id: "bb-3", soon: true, title: "ליגה לאומית", context: "ריל | בקרוב" },
-        { id: "bb-4", soon: true, title: "ריצות ושלשות", context: "ריל | בקרוב" },
-        { id: "bb-5", soon: true, title: "ילדים ובתי ספר", context: "ריל | בקרוב" }
+        { id: "bb-4", reel: true, dur: "2:12", title: "מהלכים נבחרים", context: "ריל | 11 מהלכים מהשידורים", src: "media/reels/bb-4_phone.mp4?v=1", poster: "media/reels/bb-4.jpg?v=1", youtube: null },
+        { id: "bb-6", soon: true, title: "תקציר משחק מלא", context: "ריל | בקרוב" },
+        { id: "bb-1", reel: true, dur: "0:47", title: "הפועל ת״א, אלופת נערים א׳", context: "ריל | הכרזת האליפות", src: "media/reels/bb-1_phone.mp4?v=1", poster: "media/reels/bb-1.jpg?v=1", youtube: null }
       ],
-      clips: [
-        { id: "bb-kg-winner", dur: "0:27", title: "תומר כהן, סל הניצחון בשמונה עשיריות", context: "ליגה לאומית, אשקלון/קריית גת–הפועל חיפה 80-79 | 10.11.2026", youtube: null },
-        { id: "bb-kg-three", dur: "0:13", title: "כהן רוצה שלשה, ומוצא אותה", context: "ליגה לאומית, אשקלון/קריית גת–הפועל חיפה | רבע רביעי", youtube: null },
-        { id: "bb-hz-e94", dur: "0:14", title: "שבתאי סוגר עניין מהפינה", context: "נוער-על, בני הרצליה–מכבי חיפה אסי 77-69 | 16.11.2026", youtube: null },
-        { id: "bb-hz-e95", dur: "0:15", title: "נחמיאס והמסמר האחרון", context: "נוער-על, בני הרצליה–מכבי חיפה אסי | הדקה האחרונה", youtube: null },
-        { id: "bb-hz-e83", dur: "0:12", title: "שלשה של שבתאי, וכמה שזה חשוב", context: "נוער-על, בני הרצליה–מכבי חיפה אסי | רבע רביעי", youtube: null },
-        { id: "bb-fb-vince", dur: "0:16", title: "וינס קול: שלשה במעבר, ובום", context: "ליגה לאומית, אליצור שומרון | 17.12.2025", youtube: null }
-      ]
+      clips: []
     },
     {
       id: "football",
