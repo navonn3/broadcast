@@ -44,7 +44,7 @@ window.SITE = {
       note: "גמרי גביע המדינה לנוער, IFA TV",
       // Reels first (21.11, from the reel planning page): 720p phone encode + poster in media/reels/.
       reels: [
-        { id: "fb-2", reel: true, dur: "1:23", title: "משחקי הכרעה נוספים", context: "ריל | גוסרסקי, דחק וגביע הילדים של מכבי ת״א", src: "media/reels/fb-2_phone.mp4?v=2", poster: "media/reels/fb-2.jpg?v=2", youtube: null },
+        { id: "fb-2", reel: true, dur: "1:23", title: "רגעי הכרעה בגביע המדינה", context: "ריל | חצי גמר נערים ג׳: גוסרסקי 1-1, דכה 2-1 בהארכה | גמר ילדים א׳ של מכבי ת״א", src: "media/reels/fb-2_phone.mp4?v=2", poster: "media/reels/fb-2.jpg?v=2", youtube: null },
         { id: "fb-1", reel: true, dur: "1:06", title: "גמר גביע נערים ב׳: הפועל ת״א", context: "ריל | הפועל ת״א–מכבי נתניה 6-1, 24.5.2026", src: "media/reels/fb-1_phone.mp4?v=2", poster: "media/reels/fb-1.jpg?v=2", youtube: null }
       ],
       clips: [

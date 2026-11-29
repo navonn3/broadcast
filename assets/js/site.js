@@ -63,7 +63,7 @@
     $("bcList").innerHTML = S.broadcasts.map((b) => `<li>
         <span class="bc-game">${b.game}</span>
         <span class="bc-meta">${[b.date, b.league, b.lang].filter(Boolean).join(" | ")}</span>
-        <span class="bc-link">${b.url ? `<a href="${b.url}" target="_blank" rel="noopener">לצפייה בפיקסלוט</a>` : `<span class="soon">בקרוב</span>`}</span>
+        <span class="bc-link">${b.url ? `<a href="${b.url}" target="_blank" rel="noopener">לצפייה באתר איגוד הכדורסל</a>` : `<span class="soon">בקרוב</span>`}</span>
       </li>`).join("");
   }
   // About (Matan 22.11): the same kind of bar, above the cards, opening the text under it.
@@ -118,7 +118,7 @@
       body.innerHTML = `<ul class="bc">${c.broadcasts.map((b) => `<li>
         <span class="bc-game">${b.game}</span>
         <span class="bc-meta">${[b.date, b.league, b.lang].filter(Boolean).join(" | ")}</span>
-        <span class="bc-link">${b.url ? `<a href="${b.url}" target="_blank" rel="noopener">לצפייה בפיקסלוט</a>` : `<span class="soon">בקרוב</span>`}</span>
+        <span class="bc-link">${b.url ? `<a href="${b.url}" target="_blank" rel="noopener">לצפייה באתר איגוד הכדורסל</a>` : `<span class="soon">בקרוב</span>`}</span>
       </li>`).join("")}</ul>`;
     } else {
       body.innerHTML = c.clips.map(clip).join("");
