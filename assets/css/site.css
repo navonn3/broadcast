@@ -133,10 +133,22 @@ a { color: var(--accent); }
    replaced by a narrow panel-colour band that ends right after the title, so the photo stays clear. */
 .cats > .bar-about { margin-top: 0; }
 .bar-about .bar-photo { background-size: auto 160%; background-position: right 25%; }
-.bar-about::after { background: linear-gradient(90deg, var(--panel) 45%, transparent 57%); }
+/* Soft fade (Matan 29.11): a long eased ramp from the photo's left edge (--fa) to the front of the face (--fb),
+   about 40% of the photo's visible width. The stops approximate an ease-in-out with a long thin tail, so the face stays clear. */
+.bar-about { --fa: 43.5%; --fd: 22%; }
+.bar-about::after { background: linear-gradient(90deg,
+  rgb(23, 33, 44) var(--fa),
+  rgba(23, 33, 44, .94) calc(var(--fa) + var(--fd) * .12),
+  rgba(23, 33, 44, .78) calc(var(--fa) + var(--fd) * .25),
+  rgba(23, 33, 44, .56) calc(var(--fa) + var(--fd) * .38),
+  rgba(23, 33, 44, .36) calc(var(--fa) + var(--fd) * .5),
+  rgba(23, 33, 44, .2) calc(var(--fa) + var(--fd) * .62),
+  rgba(23, 33, 44, .09) calc(var(--fa) + var(--fd) * .75),
+  rgba(23, 33, 44, .03) calc(var(--fa) + var(--fd) * .88),
+  rgba(23, 33, 44, 0) calc(var(--fa) + var(--fd))); }
 .bar-about .bar-name { text-shadow: 0 2px 6px rgba(0, 0, 0, .85); }
 @media (min-width: 760px) {
-  .bar-about::after { background: linear-gradient(90deg, var(--panel) 65%, transparent 72%); }
+  .bar-about { --fa: 64.8%; --fd: 14%; }
 }
 /* The panel: text first, then the cut-out photo under it, straight on the panel (no frame, no background).
    No display here, so the hidden attribute keeps the panel closed; the rule below guards it anyway. */
