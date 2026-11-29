@@ -17,13 +17,14 @@
       src="${M(c.src || `media/clips/${c.id}.mp4`)}" aria-label="${c.title}"></video>`;
   }
   // A reel that is not rendered yet: greyed frame, no video, nothing to click.
+  // The title sits above its video (Matan 29.11).
   const soon = (c) => `<figure class="clip soon" aria-disabled="true">
-      <div class="frame"><span>בקרוב</span></div>
       <figcaption><strong>${c.title}</strong><span>${c.context}</span></figcaption>
+      <div class="frame"><span>בקרוב</span></div>
     </figure>`;
   const clip = (c) => c.soon ? soon(c) : `<figure class="clip${c.vert ? " vert" : ""}">
-      <div class="frame">${player(c)}</div>
       <figcaption><strong>${c.title}</strong></figcaption>
+      <div class="frame">${player(c)}</div>
     </figure>`;
 
   // One card per category: the sports, then hosting. Full broadcasts are the bar under the grid.
@@ -75,6 +76,39 @@
 
   const sheet = $("sheet");
   const body = $("sheetBody");
+  // Playback (Matan 29.11): a video starts with sound. When the browser refuses (autoplay policy)
+  // it starts muted, with a «הפעל סאונד» button on the video that turns the sound on.
+  function start(v) {
+    v.preload = "auto"; v.muted = false;
+    const p = v.play();
+    if (p) p.catch(() => {
+      if (!v.isConnected || !sheet.open) return;
+      v.muted = true;
+      v.play().then(() => {
+        if (!v.muted || v.parentNode.querySelector(".unmute")) return;
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "unmute"; b.textContent = "הפעל סאונד";
+        b.addEventListener("click", () => { v.muted = false; v.play().catch(() => {}); });
+        v.parentNode.appendChild(b);
+      }).catch(() => {});
+    });
+  }
+  // The button goes away once the sound is on, however it was turned on.
+  body.addEventListener("volumechange", (e) => {
+    const b = !e.target.muted && e.target.parentNode.querySelector(".unmute"); if (b) b.remove();
+  }, true);
+  // One video at a time.
+  body.addEventListener("play", (e) => {
+    body.querySelectorAll("video").forEach((v) => { if (v !== e.target) v.pause(); });
+  }, true);
+  // A video that ends starts the next one in the sheet and brings it into view. Each plays once: after the last, nothing.
+  body.addEventListener("ended", (e) => {
+    const all = [...body.querySelectorAll("video")], next = all[all.indexOf(e.target) + 1];
+    if (!next || !sheet.open) return;
+    start(next);
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    next.closest(".clip").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+  }, true);
   function open(c) {
     $("sheetTitle").textContent = c.name;
     $("sheetNote").textContent = c.note || "";
@@ -87,13 +121,13 @@
     } else {
       body.innerHTML = c.clips.map(clip).join("");
     }
-    // One video: the sheet opens straight into it, playing (the tap is the user gesture).
-    // Two or more: one per row, title only (Matan 21.11).
+    // The sheet opens with its first video playing: play() runs inside the tap, so phones allow the sound.
+    // One video: the player fills the sheet. Two or more: one per row, title only (Matan 21.11).
     const one = !c.broadcasts && c.clips.length === 1;
     body.classList.toggle("one", one);
     if (typeof sheet.showModal === "function") sheet.showModal(); else sheet.setAttribute("open", "");
     body.scrollTop = 0;
-    if (one) { const v = body.querySelector("video"); if (v) { v.preload = "auto"; v.play().catch(() => {}); } }
+    const v = body.querySelector("video"); if (v) start(v);
   }
   function close() {
     body.querySelectorAll("video").forEach((v) => v.pause());

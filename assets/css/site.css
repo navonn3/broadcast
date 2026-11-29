@@ -129,12 +129,14 @@ a { color: var(--accent); }
 }
 
 /* About (Matan 22.11): a bar like full broadcasts, first in the section, starts closed.
-   The photo is a portrait on the bar's right side; its left edge fades into the panel. */
+   The photo is a portrait on the bar's right side, enlarged and unmasked (Matan 29.11): the bar's dark overlay is
+   replaced by a narrow panel-colour band that ends right after the title, so the photo stays clear. */
 .cats > .bar-about { margin-top: 0; }
-.bar-about .bar-photo { background-size: auto 100%; background-position: right center;
-  -webkit-mask-image: linear-gradient(90deg, transparent 64%, #000 90%); mask-image: linear-gradient(90deg, transparent 64%, #000 90%); }
+.bar-about .bar-photo { background-size: auto 160%; background-position: right 25%; }
+.bar-about::after { background: linear-gradient(90deg, var(--panel) 45%, transparent 57%); }
+.bar-about .bar-name { text-shadow: 0 2px 6px rgba(0, 0, 0, .85); }
 @media (min-width: 760px) {
-  .bar-about .bar-photo { -webkit-mask-image: linear-gradient(90deg, transparent 78%, #000 94%); mask-image: linear-gradient(90deg, transparent 78%, #000 94%); }
+  .bar-about::after { background: linear-gradient(90deg, var(--panel) 65%, transparent 72%); }
 }
 .about { padding-block: 4px 18px; }
 .about p { max-width: 62ch; margin: 12px 0 0; }
@@ -175,10 +177,13 @@ a { color: var(--accent); }
 /* one video per row (Matan 21.11) */
 
 .clip { margin: 0; display: grid; gap: 8px; min-width: 0; }
-.clip .frame { aspect-ratio: 16 / 9; max-width: 100%; border-radius: 10px; overflow: hidden; background: #000; }
+.clip .frame { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 10px; overflow: hidden; background: #000; }
 .clip video, .clip iframe { width: 100%; height: 100%; display: block; border: 0; }
 .clip.vert .frame { aspect-ratio: 9 / 16; width: min(100%, 300px); margin-inline: auto; }
 .clip figcaption { display: grid; gap: 2px; }
+/* shown on a video that had to start muted */
+.unmute { position: absolute; z-index: 1; top: 10px; inset-inline-start: 10px; padding: 10px 14px; border: 0; border-radius: 8px;
+  background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, .5); }
 .clip strong { font-weight: 700; font-size: 1.02rem; }
 .clip span { color: var(--mute); font-size: .88rem; }
 .clip .dur { font-variant-numeric: tabular-nums; }
